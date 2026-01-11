@@ -1,0 +1,98 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>org.github.irengrig.fossil4idea</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Fossil Integration</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://www.route.md">ROUTE.MD</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        <h2>Fossil Integration</h2>
+
+        <p>
+            Allows working with <a href="http://www.fossil-scm.org/">Fossil</a> - an open-source distributed
+            version control system with integrated bug tracking, wiki, forum, and technotes.
+        </p>
+
+        <h3>Supported Features</h3>
+        <ul>
+            <li><b>Local Changes</b>: View and manage uncommitted changes in your Fossil repository.</li>
+            <li><b>Commit & Push</b>: Commit changes locally and push to remote repositories.</li>
+            <li><b>Update</b>: Pull changes from remote and update your working directory.</li>
+            <li><b>File History</b>: Browse the complete history of any file.</li>
+            <li><b>File Annotation</b>: See who changed each line and when (blame).</li>
+            <li><b>Show Diff</b>: Compare file versions and view changes.</li>
+            <li><b>Web UI</b>: Launch Fossil's built-in web interface directly from the IDE.</li>
+            <li><b>Clone Repository</b>: Clone existing Fossil repositories.</li>
+            <li><b>Open Repository</b>: Open and work with existing Fossil repositories.</li>
+            <li><b>Create Repository</b>: Initialize new Fossil repositories.</li>
+        </ul>
+
+        <h3>Credits</h3>
+        <p>
+            This plugin is based on the original work by
+            <a href="https://github.com/irengrig/fossil4idea">Irina Chernushina</a>.
+        </p>
+    ]]></description>
+
+    <!-- please see https://plugins.jetbrains.com/docs/intellij/build-number-ranges.html for description -->
+    <idea-version since-build="250.0"/>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+
+    <!-- Actions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/basic-action-system.html -->
+    <actions>
+        <group id="FossilFilePopupGroup"
+               popup="true"
+               class="org.github.irengrig.fossil4idea.actions.FossilGroup"
+               text="Fossil">
+            <action class="org.github.irengrig.fossil4idea.actions.RunUIAction"
+                    id="Fossil.UI"
+                    text="Run Web UI"/>
+            <action class="org.github.irengrig.fossil4idea.actions.CloneAction"
+                    id="Fossil.Clone"
+                    text="Clone Repository..."/>
+            <action class="org.github.irengrig.fossil4idea.actions.OpenAction"
+                    id="Fossil.Open"
+                    text="Open Repository..."/>
+            <action class="org.github.irengrig.fossil4idea.actions.PushAction"
+                    id="Fossil.Push"
+                    text="Push..."/>
+            <add-to-group group-id="VcsGroup" anchor="last"/>
+            <add-to-group group-id="VcsGlobalGroup" anchor="after" relative-to-action="Vcs.Specific"/>
+        </group>
+
+        <action id="Fossil.Init"
+                class="org.github.irengrig.fossil4idea.actions.InitAction"
+                text="Create Fossil Repository...">
+            <add-to-group group-id="Vcs.Import"/>
+        </action>
+    </actions>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+
+        <projectService serviceImplementation="org.github.irengrig.fossil4idea.FossilConfiguration"/>
+
+        <checkoutProvider implementation="org.github.irengrig.fossil4idea.checkout.FossilCheckoutProvider"/>
+
+        <vcs id="fossil"
+             displayName="Fossil"
+             vcsClass="org.github.irengrig.fossil4idea.FossilVcs"
+             name="fossil"/>
+
+        <notificationGroup id="Fossil" displayType="BALLOON"/>
+
+    </extensions>
+</idea-plugin>
